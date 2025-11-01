@@ -1,0 +1,35 @@
+<div class="table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th class="border-right">Hour Start</th>
+        <th *ngFor="let day of visitorData">{{ day.dayOfWeek }}</th>
+        <th class="border-left">AVERAGE</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hour-row" *ngFor="let hourIndex of getHourIndices()">
+        <td class="hour-cell">{{ formatHour(hourIndex) }}</td>
+        <td
+          *ngFor="let day of visitorData"
+          [class.highlight]="
+            isAboveThreshold(
+              day.hours[hourIndex].visitorCounts,
+              day
+            )
+          "
+        >
+          {{ day.hours[hourIndex].visitorCounts }}
+        </td>
+        <td class="average-cell">{{ getHourlyAverage(hourIndex) }}</td>
+      </tr>
+      <tr class="average-row">
+        <td class="hour-cell"><strong>AVERAGE</strong></td>
+        <td *ngFor="let day of visitorData" >
+          {{ formatDailyAverage(day) }}
+        </td>
+        <td class="average-cell"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

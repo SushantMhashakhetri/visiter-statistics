@@ -1,0 +1,15 @@
+<div class="container">
+
+<span class="view-selector">
+  <label>View Type:</label>
+  <select [(ngModel)]="currentView" class="view-select">
+    <option value="table">Table</option>
+    <option value="line">Line Chart</option>
+    <option value="column">Column Chart</option>
+    <option value="pie">Pie Chart</option>
+  </select>
+</span>
+
+<app-table-view *ngIf="currentView === 'table'"></app-table-view>
+<app-chart-view *ngIf="currentView !== 'table'" [chartType]="currentView"></app-chart-view>
+</div>
